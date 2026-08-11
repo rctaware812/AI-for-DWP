@@ -1,0 +1,20 @@
+2026-08-11 04:36:01.090 [INFO] Starting cleanup mode. DryRun=True; OlderThanDays=0
+2026-08-11 04:36:01.098 [INFO] Target paths: C:\Users\labuser\AppData\Local\Temp\2; C:\Windows\Temp
+2026-08-11 04:36:01.098 [INFO] Scanning path: C:\Users\labuser\AppData\Local\Temp\2
+2026-08-11 04:36:01.098 [INFO] Scanning path: C:\Windows\Temp
+2026-08-11 04:36:01.098 [INFO] Candidate files found: 14
+2026-08-11 04:36:01.114 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\0fae77a3-fb2b-4a7e-925f-5f935110344d.tmp
+2026-08-11 04:36:01.114 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\1c3cb5dd-8153-4b58-9d9b-16f4284a6f60.tmp
+2026-08-11 04:36:01.114 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\1f644978-2fe7-4c9f-8b06-f3cc19a17292.tmp
+2026-08-11 04:36:01.114 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\223107cd-69a1-4757-8006-d61506eb9074.tmp
+2026-08-11 04:36:01.114 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\72346315-d2bb-4e08-8e5b-24f8220cf847.tmp
+2026-08-11 04:36:01.129 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\80bdcade-d09f-4ccb-8a63-70480a104648.tmp
+2026-08-11 04:36:01.129 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\8ce91cb6-20ce-4f22-a3be-368592a11d18.tmp
+2026-08-11 04:36:01.129 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\9326f965-6daa-4373-817b-a690ecd7a886.tmp
+2026-08-11 04:36:01.129 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\a106d83a-beeb-45a9-83fd-b80f3b0002c2.tmp
+2026-08-11 04:36:01.145 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\cv_debug.log
+2026-08-11 04:36:01.145 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\e247efbf-7a25-41cb-a967-42101dc18612.tmp
+2026-08-11 04:36:01.145 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\exthost-f8f3c0.cpuprofile
+2026-08-11 04:36:01.160 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\gen_py\3.9\dicts.dat
+2026-08-11 04:36:01.160 [INFO] DRYRUN would clean: C:\Users\labuser\AppData\Local\Temp\2\gen_py\3.9\__init__.py
+2026-08-11 04:36:01.160 [INFO] Dry run complete. No files moved.
