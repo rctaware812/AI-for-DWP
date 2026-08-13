@@ -1,0 +1,136 @@
+{
+  "environment": {
+    "subscriptionId": "a6ef000d-c479-4e39-bc3c-090bfa19f447",
+    "resourceGroup": "dwp-lab-rg",
+    "region": "centralus",
+    "deploymentDate": "2026-08-13",
+    "projectName": "FinBridge Windows 11 Migration"
+  },
+  "hostPool": {
+    "name": "POOL-FIN-01",
+    "type": "Pooled",
+    "loadBalancerType": "BreadthFirst",
+    "maxSessionLimit": 5,
+    "preferredAppGroupType": "Desktop",
+    "description": "Production pooled host pool for FinBridge users",
+    "customRdpProperties": {
+      "drivesttoredirect": "s:",
+      "usbdevicestoredirect": "s:",
+      "redirectclipboard": "i:0",
+      "redirectprinters": "i:0",
+      "audiomode": "i:0",
+      "videoplaybackmode": "i:1"
+    }
+  },
+  "applicationGroup": {
+    "name": "FinBridge-DAG",
+    "type": "Desktop",
+    "description": "Desktop application group for FinBridge workspace",
+    "linkedHostPool": "POOL-FIN-01"
+  },
+  "workspace": {
+    "name": "FinBridge-Workspace",
+    "description": "Published workspace for FinBridge users",
+    "linkedApplicationGroups": [
+      "FinBridge-DAG"
+    ]
+  },
+  "sessionHost": {
+    "name": "AVD-HOST-01",
+    "imagePublisher": "MicrosoftWindowsDesktop",
+    "imageOffer": "windows-11",
+    "imageSku": "win11-23h2-avd",
+    "imageVersion": "latest",
+    "vmSize": "Standard_B2ms",
+    "vmSpecs": {
+      "vCPU": 2,
+      "RAM_GB": 4,
+      "recommendedSessions": 5
+    },
+    "osDiskSize": 128,
+    "adminUsername": "avdadmin",
+    "osType": "Windows",
+    "osVersion": "Windows 11 Enterprise Multi-session (23H2)",
+    "security": {
+      "securityType": "TrustedLaunch",
+      "secureBoot": true,
+      "vTPM": true
+    },
+    "identity": "EntraID",
+    "networkConfig": {
+      "nsgRule": "NONE",
+      "publicIpSku": "Standard"
+    }
+  },
+  "userAccess": {
+    "account": "p18@zippyops.in",
+    "tenant": "zippyops.in",
+    "roles": [
+      {
+        "name": "Desktop Virtualization User",
+        "scope": "FinBridge-DAG",
+        "purpose": "Access published desktop via AVD client"
+      },
+      {
+        "name": "Virtual Machine User Login",
+        "scope": "AVD-HOST-01",
+        "purpose": "Direct RDP connection to session host"
+      }
+    ]
+  },
+  "credentials": {
+    "note": "STORE SECURELY - Do not commit to version control",
+    "adminAccount": {
+      "username": "avdadmin",
+      "password": "AVD2024Pass!",
+      "usage": "Session host OS access (Admin/Maintenance only)"
+    },
+    "userAccount": {
+      "upn": "p18@zippyops.in",
+      "password": "Use existing Azure AD credentials",
+      "usage": "End user access via AVD or RDP"
+    }
+  },
+  "deployment": {
+    "steps": [
+      "Create Host Pool",
+      "Create Application Group",
+      "Create Workspace",
+      "Deploy Session Host VM",
+      "Configure and Register RD Agent",
+      "Assign User Roles",
+      "Verify Deployment"
+    ],
+    "estimatedDuration": "20-25 minutes",
+    "automationScripts": [
+      "00-run-all-steps.ps1",
+      "01-create-host-pool.ps1",
+      "02-create-app-group.ps1",
+      "03-create-workspace.ps1",
+      "04-deploy-session-host.ps1",
+      "05-configure-session-host.ps1",
+      "06-assign-user-roles.ps1",
+      "07-verify-deployment.ps1"
+    ]
+  },
+  "connectivity": {
+    "webAccess": "https://rdweb.wvd.microsoft.com/arm/webfeeds/windows/direct",
+    "azurePortal": "https://portal.azure.com",
+    "rdpDirect": "AVD-HOST-01 or public IP address",
+    "rdpPort": 3389
+  },
+  "monitoring": {
+    "agentHealthCheck": "Check session host agent status in host pool",
+    "userConnectionLogs": "Activity log in Azure Portal",
+    "performanceMetrics": "VM metrics in Monitor blade",
+    "alertsEnabled": false
+  },
+  "backup": {
+    "vmBackup": "Not configured - add backup policy for production"
+  },
+  "documentation": {
+    "provisioningGuide": "AVD-Provisioning-Guide.md",
+    "troubleshootingGuide": "README.md",
+    "commandReference": "Individual script files"
+  }
+}
